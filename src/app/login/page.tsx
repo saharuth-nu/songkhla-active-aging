@@ -1,19 +1,20 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { LoginForm } from "./LoginForm"
 import { ResetMockButton } from "./ResetMockButton"
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ role?: "admin" | "viewer" }>
+  searchParams: Promise<{ next?: string; role?: "admin" | "viewer" }>
 }) {
-  const { role } = await searchParams
+  const { next, role } = await searchParams
   const account =
     role === "admin"
-      ? { label: "ผู้ดูแลโครงการ", password: "demo", username: "admin" }
+      ? { label: "ผู้ดูแลโครงการ" }
       : role === "viewer"
-        ? { label: "ผู้บริหาร", password: "demo", username: "viewer" }
+        ? { label: "ผู้บริหาร" }
         : null
 
   return (
@@ -58,39 +59,7 @@ export default async function Page({
           </Link>
         </div>
         {account ? (
-          <form
-            action={role === "viewer" ? "/viewer/dashboard" : "/admin/dashboard"}
-            className="login-form"
-          >
-            <div className="login-demo">
-              <strong>ข้อมูลเข้าสู่ระบบ</strong>
-              <code>
-                {account.username} / {account.password}
-              </code>
-            </div>
-            <label>
-              ชื่อผู้ใช้
-              <input
-                autoComplete="username"
-                defaultValue={account.username}
-                name="username"
-                required
-              />
-            </label>
-            <label>
-              รหัสผ่าน
-              <input
-                autoComplete="current-password"
-                defaultValue={account.password}
-                name="password"
-                required
-                type="password"
-              />
-            </label>
-            <button className="workspace-button workspace-button--primary" type="submit">
-              เข้าสู่ระบบ
-            </button>
-          </form>
+          <LoginForm next={next} />
         ) : (
           <p className="login-prompt">เลือกบทบาทด้านบนเพื่อแสดงบัญชีและแบบฟอร์มเข้าสู่ระบบ</p>
         )}
